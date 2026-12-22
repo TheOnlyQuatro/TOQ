@@ -2,47 +2,45 @@
 # NetCheck.exe and edit the text after each "=". Save it as UTF-8.
 # Use | to start a new step. Lines you delete go back to the built-in text.
 
-Window.Title = Network check
-Window.Checking = Checking your connection...
-Window.CheckAgain = Check again
-Window.Copy = Copy details for help desk
-Window.Copied = Copied
-Window.HelpDesk = Still stuck? Contact your help desk.
+Window.Title = Tinklo patikra
+Window.Checking = Tikrinamas ryšys...
+Window.CheckAgain = Tikrinti dar kartą
+Window.Copy = Kopijuoti informaciją IT pagalbai
+Window.Copied = Nukopijuota
+Window.HelpDesk = Vis tiek neveikia? Kreipkitės į IT pagalbą.
 
-Row.Connection = Cable or Wi-Fi
-Row.Address = Address on the network
-Row.Router = Office router
-Row.Internet = Internet
+Row.Connection = Laidas arba „Wi-Fi“
+Row.Address = Adresas tinkle
+Row.Router = Tinklo maršrutizatorius
+Row.Server = Vidinis serveris
 
-None.Title = Your connection is working
-None.Steps = If one website or program still fails, the problem is probably with that website or program.|Try closing it and opening it again.
+# A server inside your network to check, by name or number. Add a port if it
+# isn't 443, for example: files.local:445. Leave it empty to skip this check.
+Check.Server = 
 
-NoAdapter.Title = This computer can't find its network hardware
-NoAdapter.Steps = Restart the computer.|If you use a USB network adapter, unplug it and plug it back in.|If this message comes back, contact the help desk.
+None.Title = Jūsų ryšys veikia
+None.Steps = Jei neveikia tik viena programa ar svetainė, greičiausiai problema yra joje.|Pabandykite ją uždaryti ir atidaryti iš naujo.
 
-AdapterDisabled.Title = The network connection is switched off in Windows
-AdapterDisabled.Steps = Contact the help desk and tell them "the network adapter is disabled".
+NoAdapter.Title = Kompiuteris neranda savo tinklo įrangos
+NoAdapter.Steps = Paleiskite kompiuterį iš naujo.|Jei naudojate USB tinklo adapterį, ištraukite jį ir vėl įkiškite.|Jei šis pranešimas pasirodo vėl, kreipkitės į IT pagalbą.
 
-CableUnplugged.Title = Your network cable looks unplugged
-CableUnplugged.Steps = Find the network cable at the back of the computer. It looks like a wide phone plug.|Push it in until it clicks.|Check the other end too, at the wall or the desk phone.|If you normally use Wi-Fi, check that it is turned on.
+AdapterDisabled.Title = Tinklo ryšys išjungtas „Windows“ sistemoje
+AdapterDisabled.Steps = Kreipkitės į IT pagalbą ir pasakykite: „išjungtas tinklo adapteris“.
 
-WifiDisconnected.Title = Wi-Fi is not connected
-WifiDisconnected.Steps = Click the network icon next to the clock.|Make sure Wi-Fi is on and airplane mode is off.|Choose your usual network and click Connect.
+CableUnplugged.Title = Panašu, kad atjungtas tinklo laidas
+CableUnplugged.Steps = Kompiuterio gale raskite tinklo laidą. Jo kištukas panašus į platų telefono kištuką.|Stumkite jį, kol spragtelės.|Patikrinkite ir kitą laido galą: prie sienos arba stalinio telefono.|Jei paprastai naudojate „Wi-Fi“, patikrinkite, ar jis įjungtas.
 
-NoAddress.Title = You are plugged in, but the network isn't letting you on
-NoAddress.Steps = Unplug the network cable, wait 10 seconds and plug it back in. On Wi-Fi, disconnect and reconnect.|If that doesn't help, restart the computer.
+WifiDisconnected.Title = Neprisijungta prie „Wi-Fi“
+WifiDisconnected.Steps = Spustelėkite tinklo piktogramą šalia laikrodžio.|Patikrinkite, ar „Wi-Fi“ įjungtas, o lėktuvo režimas išjungtas.|Pasirinkite įprastą tinklą ir prisijunkite.
 
-RouterUnreachable.Title = This computer can't reach the office router
-RouterUnreachable.Steps = Unplug the network cable, wait 10 seconds and plug it back in. On Wi-Fi, disconnect and reconnect.|Ask someone nearby if their internet works.|If theirs is down too, tell the help desk.
+NoAddress.Title = Kompiuteris prijungtas, bet tinklas jo neįleidžia
+NoAddress.Steps = Ištraukite tinklo laidą, palaukite 10 sekundžių ir vėl įkiškite. Jei naudojate „Wi-Fi“, atsijunkite ir vėl prisijunkite.|Jei nepadeda, paleiskite kompiuterį iš naujo.
 
-NoInternet.Title = The internet is down, but your computer looks fine
-NoInternet.Steps = You don't need to change anything on this computer.|Ask someone nearby if theirs is down too, then tell the help desk.
+RouterUnreachable.Title = Kompiuteris nepasiekia tinklo maršrutizatoriaus
+RouterUnreachable.Steps = Ištraukite tinklo laidą, palaukite 10 sekundžių ir vėl įkiškite. Jei naudojate „Wi-Fi“, atsijunkite ir vėl prisijunkite.|Paklauskite šalia esančių kolegų, ar jiems veikia tinklas.|Jei neveikia ir jiems, praneškite IT pagalbai.
 
-NamesNotWorking.Title = Websites can't be found right now
-NamesNotWorking.Steps = Restart the computer.|If it still happens, tell the help desk "DNS is not working".
+NamesNotWorking.Title = Tinkle nepavyksta rasti serverio
+NamesNotWorking.Steps = Jei naudojate VPN, patikrinkite, ar jis prijungtas.|Paleiskite kompiuterį iš naujo.|Jei vis tiek neveikia, pasakykite IT pagalbai: „neveikia DNS“.
 
-LoginPage.Title = The network may want you to sign in
-LoginPage.Steps = Open your web browser and go to any website.|If a sign-in page appears, sign in there.|Then click Check again.
-
-WebBlocked.Title = Connected, but web pages aren't loading
-WebBlocked.Steps = Restart the computer.|If it still happens, tell the help desk "web traffic may be blocked".
+ServerUnreachable.Title = Tinklas veikia, bet serveris neatsako
+ServerUnreachable.Steps = Jei naudojate VPN, patikrinkite, ar jis prijungtas.|Paklauskite šalia esančių kolegų, ar jiems irgi neveikia, tada praneškite IT pagalbai.

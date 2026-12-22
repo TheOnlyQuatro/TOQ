@@ -60,7 +60,7 @@ namespace NetCheck
 
     public class MainWindow : Form
     {
-        static readonly string[] Rows = { "Connection", "Address", "Router", "Internet" };
+        static readonly string[] Rows = { "Connection", "Address", "Router", "Server" };
 
         readonly Texts texts;
         readonly Facts demo;
@@ -105,7 +105,7 @@ namespace NetCheck
             help.ForeColor = Color.FromArgb(80, 80, 80);
             AddText(page, help, 0);
 
-            worker.DoWork += delegate(object s, DoWorkEventArgs e) { e.Result = this.demo ?? Probes.Run(); };
+            worker.DoWork += delegate(object s, DoWorkEventArgs e) { e.Result = this.demo ?? Probes.Run(texts.Get("Check.Server")); };
             worker.RunWorkerCompleted += Finished;
             Shown += delegate { StartCheck(); };
         }
@@ -206,7 +206,7 @@ namespace NetCheck
 
         void ShowLights(Lights l)
         {
-            Light[] values = { l.Connection, l.Address, l.Router, l.Internet };
+            Light[] values = { l.Connection, l.Address, l.Router, l.Server };
             for (int i = 0; i < values.Length; i++) marks[i].Light = values[i];
         }
 

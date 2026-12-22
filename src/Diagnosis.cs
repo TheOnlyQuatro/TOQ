@@ -11,19 +11,8 @@ namespace NetCheck
         WifiDisconnected,
         NoAddress,
         RouterUnreachable,
-        NoInternet,
         NamesNotWorking,
-        LoginPage,
-        WebBlocked
-    }
-
-    public enum WebResult
-    {
-        Failed,
-        Ok,
-        // Something answered, but not the page we asked for: usually a guest
-        // Wi-Fi login page or a firewall notice.
-        DifferentPage
+        ServerUnreachable
     }
 
     public enum Light { Green, Red, Grey }
@@ -37,14 +26,17 @@ namespace NetCheck
         public bool Connected;      // a cable or Wi-Fi link is up
         public bool HasAddress;     // a real address, not a 169.254.x.x fallback
         public bool RouterAnswers;
-        public bool InternetAnswers;
-        public bool NamesWork;
-        public WebResult Web;
+        public bool ServerAnswers;
+        public bool NamesWork;      // the server's name was found
+
+        // Empty on a network without a router, which can be normal.
+        public string Router = "";
+        // The internal server to check. Empty when none is set up.
+        public string Server = "";
 
         // For the help desk only.
         public string AdapterName = "";
         public string Address = "";
-        public string Router = "";
     }
 
     public class Lights
@@ -52,7 +44,7 @@ namespace NetCheck
         public Light Connection = Light.Grey;
         public Light Address = Light.Grey;
         public Light Router = Light.Grey;
-        public Light Internet = Light.Grey;
+        public Light Server = Light.Grey;
     }
 
     public static class Diagnosis
@@ -67,18 +59,14 @@ namespace NetCheck
                 return Problem.NoAdapter;
             }
 
-            // A working web page outranks the smaller checks. Office firewalls
-            // often ignore pings or only allow web traffic through a proxy, and
-            // neither of those is a fault.
-            if (f.Web == WebResult.Ok) return Problem.None;
+            // Reaching the server outranks the smaller checks. Firewalls often
+            // ignore pings, and that is not a fault.
+            if (f.ServerAnswers) return Problem.None;
 
             if (!f.HasAddress) return Problem.NoAddress;
-            if (f.Web == WebResult.DifferentPage) return Problem.LoginPage;
-
-            if (f.InternetAnswers)
-                return f.NamesWork ? Problem.WebBlocked : Problem.NamesNotWorking;
-
-            return f.RouterAnswers ? Problem.NoInternet : Problem.RouterUnreachable;
+            if (f.Router != "" && !f.RouterAnswers) return Problem.RouterUnreachable;
+            if (f.Server == "") return Problem.None;
+            return f.NamesWork ? Problem.ServerUnreachable : Problem.NamesNotWorking;
         }
 
         public static Lights LightsFor(Facts f)
@@ -92,11 +80,11 @@ namespace NetCheck
             l.Address = f.HasAddress || problem == Problem.None ? Light.Green : Light.Red;
             if (l.Address == Light.Red) return l;
 
-            bool pastRouter = f.InternetAnswers || f.Web != WebResult.Failed;
-            l.Router = f.RouterAnswers || pastRouter ? Light.Green : Light.Red;
-            if (l.Router == Light.Red) return l;
+            if (f.Router != "")
+                l.Router = f.RouterAnswers || f.ServerAnswers ? Light.Green : Light.Red;
+            if (l.Router == Light.Red || f.Server == "") return l;
 
-            l.Internet = problem == Problem.None ? Light.Green : Light.Red;
+            l.Server = f.ServerAnswers ? Light.Green : Light.Red;
             return l;
         }
     }

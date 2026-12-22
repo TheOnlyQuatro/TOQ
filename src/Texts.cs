@@ -1,4 +1,5 @@
-// Every sentence the user sees. A messages.txt file next to the program can
+﻿// Every sentence the user sees, in Lithuanian. Keep this file UTF-8 with a BOM:
+// without it the compiler in Windows garbles the Lithuanian letters. A messages.txt file next to the program can
 // replace any of them, for company wording or another language.
 using System;
 using System.Collections.Generic;
@@ -14,49 +15,53 @@ namespace NetCheck
 
         public Texts()
         {
-            Set("Window.Title", "Network check");
-            Set("Window.Checking", "Checking your connection...");
-            Set("Window.CheckAgain", "Check again");
-            Set("Window.Copy", "Copy details for help desk");
-            Set("Window.Copied", "Copied");
-            Set("Window.HelpDesk", "Still stuck? Contact your help desk.");
+            Set("Window.Title", "Tinklo patikra");
+            Set("Window.Checking", "Tikrinamas ryšys...");
+            Set("Window.CheckAgain", "Tikrinti dar kartą");
+            Set("Window.Copy", "Kopijuoti informaciją IT pagalbai");
+            Set("Window.Copied", "Nukopijuota");
+            Set("Window.HelpDesk", "Vis tiek neveikia? Kreipkitės į IT pagalbą.");
 
-            Set("Row.Connection", "Cable or Wi-Fi");
-            Set("Row.Address", "Address on the network");
-            Set("Row.Router", "Office router");
-            Set("Row.Internet", "Internet");
+            Set("Row.Connection", "Laidas arba „Wi-Fi“");
+            Set("Row.Address", "Adresas tinkle");
+            Set("Row.Router", "Tinklo maršrutizatorius");
+            Set("Row.Server", "Vidinis serveris");
 
-            Problem(NetCheck.Problem.None, "Your connection is working",
-                "If one website or program still fails, the problem is probably with that website or program.|"
-                + "Try closing it and opening it again.");
-            Problem(NetCheck.Problem.NoAdapter, "This computer can't find its network hardware",
-                "Restart the computer.|If you use a USB network adapter, unplug it and plug it back in.|"
-                + "If this message comes back, contact the help desk.");
-            Problem(NetCheck.Problem.AdapterDisabled, "The network connection is switched off in Windows",
-                "Contact the help desk and tell them \"the network adapter is disabled\".");
-            Problem(NetCheck.Problem.CableUnplugged, "Your network cable looks unplugged",
-                "Find the network cable at the back of the computer. It looks like a wide phone plug.|"
-                + "Push it in until it clicks.|Check the other end too, at the wall or the desk phone.|"
-                + "If you normally use Wi-Fi, check that it is turned on.");
-            Problem(NetCheck.Problem.WifiDisconnected, "Wi-Fi is not connected",
-                "Click the network icon next to the clock.|Make sure Wi-Fi is on and airplane mode is off.|"
-                + "Choose your usual network and click Connect.");
-            Problem(NetCheck.Problem.NoAddress, "You are plugged in, but the network isn't letting you on",
-                "Unplug the network cable, wait 10 seconds and plug it back in. On Wi-Fi, disconnect and reconnect.|"
-                + "If that doesn't help, restart the computer.");
-            Problem(NetCheck.Problem.RouterUnreachable, "This computer can't reach the office router",
-                "Unplug the network cable, wait 10 seconds and plug it back in. On Wi-Fi, disconnect and reconnect.|"
-                + "Ask someone nearby if their internet works.|If theirs is down too, tell the help desk.");
-            Problem(NetCheck.Problem.NoInternet, "The internet is down, but your computer looks fine",
-                "You don't need to change anything on this computer.|"
-                + "Ask someone nearby if theirs is down too, then tell the help desk.");
-            Problem(NetCheck.Problem.NamesNotWorking, "Websites can't be found right now",
-                "Restart the computer.|If it still happens, tell the help desk \"DNS is not working\".");
-            Problem(NetCheck.Problem.LoginPage, "The network may want you to sign in",
-                "Open your web browser and go to any website.|If a sign-in page appears, sign in there.|"
-                + "Then click Check again.");
-            Problem(NetCheck.Problem.WebBlocked, "Connected, but web pages aren't loading",
-                "Restart the computer.|If it still happens, tell the help desk \"web traffic may be blocked\".");
+            // A setting, not a sentence: the internal server to check, if any.
+            Set("Check.Server", "");
+
+            Problem(NetCheck.Problem.None, "Jūsų ryšys veikia",
+                "Jei neveikia tik viena programa ar svetainė, greičiausiai problema yra joje.|"
+                + "Pabandykite ją uždaryti ir atidaryti iš naujo.");
+            Problem(NetCheck.Problem.NoAdapter, "Kompiuteris neranda savo tinklo įrangos",
+                "Paleiskite kompiuterį iš naujo.|"
+                + "Jei naudojate USB tinklo adapterį, ištraukite jį ir vėl įkiškite.|"
+                + "Jei šis pranešimas pasirodo vėl, kreipkitės į IT pagalbą.");
+            Problem(NetCheck.Problem.AdapterDisabled, "Tinklo ryšys išjungtas „Windows“ sistemoje",
+                "Kreipkitės į IT pagalbą ir pasakykite: „išjungtas tinklo adapteris“.");
+            Problem(NetCheck.Problem.CableUnplugged, "Panašu, kad atjungtas tinklo laidas",
+                "Kompiuterio gale raskite tinklo laidą. Jo kištukas panašus į platų telefono kištuką.|"
+                + "Stumkite jį, kol spragtelės.|"
+                + "Patikrinkite ir kitą laido galą: prie sienos arba stalinio telefono.|"
+                + "Jei paprastai naudojate „Wi-Fi“, patikrinkite, ar jis įjungtas.");
+            Problem(NetCheck.Problem.WifiDisconnected, "Neprisijungta prie „Wi-Fi“",
+                "Spustelėkite tinklo piktogramą šalia laikrodžio.|"
+                + "Patikrinkite, ar „Wi-Fi“ įjungtas, o lėktuvo režimas išjungtas.|"
+                + "Pasirinkite įprastą tinklą ir prisijunkite.");
+            Problem(NetCheck.Problem.NoAddress, "Kompiuteris prijungtas, bet tinklas jo neįleidžia",
+                "Ištraukite tinklo laidą, palaukite 10 sekundžių ir vėl įkiškite. Jei naudojate „Wi-Fi“, atsijunkite ir vėl prisijunkite.|"
+                + "Jei nepadeda, paleiskite kompiuterį iš naujo.");
+            Problem(NetCheck.Problem.RouterUnreachable, "Kompiuteris nepasiekia tinklo maršrutizatoriaus",
+                "Ištraukite tinklo laidą, palaukite 10 sekundžių ir vėl įkiškite. Jei naudojate „Wi-Fi“, atsijunkite ir vėl prisijunkite.|"
+                + "Paklauskite šalia esančių kolegų, ar jiems veikia tinklas.|"
+                + "Jei neveikia ir jiems, praneškite IT pagalbai.");
+            Problem(NetCheck.Problem.NamesNotWorking, "Tinkle nepavyksta rasti serverio",
+                "Jei naudojate VPN, patikrinkite, ar jis prijungtas.|"
+                + "Paleiskite kompiuterį iš naujo.|"
+                + "Jei vis tiek neveikia, pasakykite IT pagalbai: „neveikia DNS“.");
+            Problem(NetCheck.Problem.ServerUnreachable, "Tinklas veikia, bet serveris neatsako",
+                "Jei naudojate VPN, patikrinkite, ar jis prijungtas.|"
+                + "Paklauskite šalia esančių kolegų, ar jiems irgi neveikia, tada praneškite IT pagalbai.");
         }
 
         void Problem(Problem p, string title, string steps)

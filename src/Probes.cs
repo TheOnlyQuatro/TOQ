@@ -1,6 +1,6 @@
-// Looks at the real PC. Nothing here changes any setting.
+// Looks at the real PC. Nothing here changes any setting, and nothing outside the
+// local network is contacted except the server the owner chose, if any.
 using System;
-using System.IO;
 using System.Management;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -14,13 +14,7 @@ namespace NetCheck
     {
         const int TimeoutMs = 3000;
 
-        // The same page Windows itself uses to decide whether it is online.
-        const string TestPage = "http://www.msftconnecttest.com/connecttest.txt";
-        const string TestPageText = "Microsoft Connect Test";
-        const string TestName = "www.msftconnecttest.com";
-
-        // Public DNS servers, reached by number so this works when names don't.
-        static readonly string[] InternetServers = { "1.1.1.1", "8.8.8.8" };
+        const int DefaultPort = 443;
 
         static readonly string[] VirtualAdapterWords =
         {
@@ -28,9 +22,11 @@ namespace NetCheck
             "vpn", "fortinet", "bluetooth", "loopback", "pseudo", "npcap", "kernel debug"
         };
 
-        public static Facts Run()
+        // "server" is a name or number, with an optional port: files.local:445
+        public static Facts Run(string server)
         {
             Facts f = new Facts();
+            f.Server = server;
             NetworkInterface active = FindAdapter(f);
 
             if (!f.Connected)
@@ -42,12 +38,11 @@ namespace NetCheck
             IPAddress router = ReadAddresses(active, f);
 
             // Run the slow checks side by side so a broken network takes about
-            // as long as one timeout, not four.
+            // as long as one timeout, not three.
             RunTogether(
                 delegate { f.RouterAnswers = router != null && RouterAnswers(router); },
-                delegate { f.InternetAnswers = AnyServerAnswers(); },
-                delegate { f.NamesWork = NamesWork(); },
-                delegate { f.Web = CheckWeb(); });
+                delegate { f.NamesWork = server != "" && NameFound(HostOf(server)); },
+                delegate { f.ServerAnswers = server != "" && ServerAnswers(HostOf(server), PortOf(server)); });
             return f;
         }
 
@@ -142,51 +137,41 @@ namespace NetCheck
             catch (Exception) { return false; }
         }
 
-        static bool AnyServerAnswers()
+        public static string HostOf(string server)
         {
-            foreach (string server in InternetServers)
-            {
-                try
-                {
-                    using (TcpClient client = new TcpClient())
-                    {
-                        IAsyncResult attempt = client.BeginConnect(server, 443, null, null);
-                        if (!attempt.AsyncWaitHandle.WaitOne(TimeoutMs)) continue;
-                        client.EndConnect(attempt);
-                        return true;
-                    }
-                }
-                catch (Exception) { }
-            }
-            return false;
+            int colon = server.LastIndexOf(':');
+            return (colon < 0 ? server : server.Substring(0, colon)).Trim();
         }
 
-        static bool NamesWork()
+        public static int PortOf(string server)
         {
-            try { return Dns.GetHostAddresses(TestName).Length > 0; }
-            catch (Exception) { return false; }
+            int port, colon = server.LastIndexOf(':');
+            bool ok = int.TryParse(server.Substring(colon + 1), out port) && port > 0 && port < 65536;
+            return colon >= 0 && ok ? port : DefaultPort;
         }
 
-        static WebResult CheckWeb()
+        static bool ServerAnswers(string host, int port)
         {
             try
             {
-                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(TestPage);
-                request.Timeout = TimeoutMs * 2;
-                request.ReadWriteTimeout = TimeoutMs;
-                request.AllowAutoRedirect = false;
-                request.CachePolicy = new System.Net.Cache.RequestCachePolicy(
-                    System.Net.Cache.RequestCacheLevel.NoCacheNoStore);
-                using (WebResponse response = request.GetResponse())
-                using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+                using (TcpClient client = new TcpClient())
                 {
-                    char[] start = new char[256];
-                    int count = reader.ReadBlock(start, 0, start.Length);
-                    return new string(start, 0, count).Contains(TestPageText)
-                        ? WebResult.Ok : WebResult.DifferentPage;
+                    IAsyncResult attempt = client.BeginConnect(host, port, null, null);
+                    if (!attempt.AsyncWaitHandle.WaitOne(TimeoutMs)) return false;
+                    client.EndConnect(attempt);
+                    return true;
                 }
             }
-            catch (Exception) { return WebResult.Failed; }
+            catch (Exception) { return false; }
+        }
+
+        static bool NameFound(string host)
+        {
+            // A plain number needs no lookup.
+            IPAddress number;
+            if (IPAddress.TryParse(host, out number)) return true;
+            try { return Dns.GetHostAddresses(host).Length > 0; }
+            catch (Exception) { return false; }
         }
 
         delegate void Check();

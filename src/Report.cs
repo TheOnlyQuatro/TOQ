@@ -17,15 +17,16 @@ namespace NetCheck
             if (f.Connected)
             {
                 s.AppendLine("Address: " + (f.Address == "" ? "none" : f.Address));
-                s.AppendLine("Router: " + (f.Router == "" ? "none" : f.Router)
-                    + (f.RouterAnswers ? " (answers)" : " (no answer)"));
-                s.AppendLine("Internet by number: " + YesNo(f.InternetAnswers));
-                s.AppendLine("Website names (DNS): " + YesNo(f.NamesWork));
-                s.AppendLine("Test web page: " + f.Web);
+                s.AppendLine("Router: " + (f.Router == "" ? "none"
+                    : f.Router + (f.RouterAnswers ? " (answers)" : " (no answer)")));
+                if (f.Server == "") s.AppendLine("Server: not set up");
+                else
+                {
+                    s.AppendLine("Server: " + f.Server + (f.ServerAnswers ? " (answers)" : " (no answer)"));
+                    s.AppendLine("Server name (DNS): " + (f.NamesWork ? "works" : "failed"));
+                }
             }
             return s.ToString();
         }
-
-        static string YesNo(bool ok) { return ok ? "works" : "failed"; }
     }
 }

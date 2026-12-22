@@ -4,34 +4,33 @@ NetCheck is a small offline Windows 10 app. It tells people who aren't technical
 why their network isn't working (a loose cable, for example) and what to try, so
 they don't need to call the help desk. README.md explains how it is used.
 
+The network is closed, sometimes reached over a VPN, so the app must never contact
+the internet. It only tests the server set in `Check.Server`, if any.
+
+The target PCs run 64-bit Windows 10 LTSC and Windows 11 LTSC. The window is in
+Lithuanian. The owner will fill in the help desk contact (`Window.HelpDesk`).
+
 ## Where things stand (2026-12-22)
 
 Done:
-- First version written. All automated tests pass.
-- Right answer on 13 simulated networks on Linux (network namespaces, each one
-  set up or broken in a different way).
-- The window opens and looks right under Wine. Wine lists no network adapters,
-  so it can't be used to test the network checks.
+- Lithuanian window text. Internet checks replaced by the optional server check.
+- Tested in a 64-bit Windows 10 Pro 22H2 virtual machine: `build.cmd` works, all
+  118 tests pass, and the app gave the right answer when everything worked, with
+  the cable unplugged, adapter disabled, wrong router, no address, and the server
+  answering, not answering and not found by name.
+- Memory there: about 11 MB in Task Manager after opening, levelling off at 17 to
+  18 MB after 130 checks. A check takes under a second, or about 7 seconds when
+  the router doesn't answer.
 
 Never tested:
-- Anything on real Windows, including `build.cmd`.
-- Memory use on Windows 10. The target PCs are old, so this matters.
-- Spotting an adapter that is disabled in Windows (`AnyAdapterDisabled` in
-  `src/Probes.cs`).
+- Any LTSC edition, Windows 11, or a Lithuanian Windows.
+- Real Wi-Fi, a real VPN, or a real old PC.
 
-## Next: test it in a Windows 10 virtual machine
+## Next
 
-1. Check the PC's virtualization support, memory and free disk space. Allow
-   about 40 to 60 GB for the VM.
-2. Suggest a VM setup. On Linux that is probably QEMU/KVM with virt-manager.
-3. Install Windows 10 from Microsoft's official download.
-4. In the VM, run `build.cmd`, then open `NetCheck.exe`.
-5. Set the VM's network link to "down" to imitate an unplugged cable, then click
-   Check again. It should say the cable looks unplugged.
-6. Set the link back to "up", disable the adapter in Windows and check again. It
-   should say the connection is switched off in Windows.
-7. Note how much memory `NetCheck.exe` uses in Task Manager.
-8. Fix what is wrong and update this file.
+1. Test on Windows 11 LTSC and Windows 10 LTSC.
+2. The owner proofreads the Lithuanian and fills in `Window.HelpDesk` and
+   `Check.Server` in `messages.txt`.
 
 ## How to work on this
 
@@ -46,7 +45,8 @@ Never tested:
 - No extra packages and no installer. It has to stay one small file.
 - The app only looks at the PC. It must never change a setting.
 - Every sentence the user sees lives in `src/Texts.cs` and must also be in
-  `messages.example.txt`. A test checks this.
+  `messages.example.txt`, with the same wording. A test checks this.
+- `src/Texts.cs` must stay UTF-8 with a BOM, or the Lithuanian letters break.
 - Rules for deciding what is wrong go in `src/Diagnosis.cs`, which has no network
   access, so they can be tested.
 

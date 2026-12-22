@@ -31,16 +31,13 @@ namespace NetCheck
             if (problem == Problem.RouterUnreachable) return f;
 
             f.RouterAnswers = true;
-            if (problem == Problem.NoInternet) return f;
-            if (problem == Problem.LoginPage) { f.Web = WebResult.DifferentPage; return f; }
-
-            f.InternetAnswers = true;
+            f.Server = "server.demo";
             if (problem == Problem.NamesNotWorking) return f;
 
             f.NamesWork = true;
-            if (problem == Problem.WebBlocked) return f;
+            if (problem == Problem.ServerUnreachable) return f;
 
-            f.Web = WebResult.Ok;
+            f.ServerAnswers = true;
             return f;
         }
     }
